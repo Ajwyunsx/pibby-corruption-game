@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#040308" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>PIBBY // 错误化母体 · 暗室附身</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- 3D WebGL Viewport -->
+      <canvas id="scene-canvas"></canvas>
+
+      <!-- Dark Breathing Atmosphere Overlays (屏幕黑暗呼吸感) -->
+      <div id="breath-vignette" class="fx-layer"></div>
+      <div id="corruption-edges" class="fx-layer"></div>
+      <div id="scanlines" class="fx-layer"></div>
+      <div id="glitch-flash" class="fx-layer"></div>
+
+      <!-- Loading Overlay -->
+      <div id="loading-screen">
+        <div class="loading-box">
+          <div class="glitch-title" data-text="CORRUPTION // PIBBY">CORRUPTION // PIBBY</div>
+          <div class="loading-sub" id="loading-status">正在载入 Pibby 骨骼模型与黑液环境...</div>
+          <div class="loading-bar-track">
+            <div class="loading-bar-fill" id="loading-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Possession Cinematic Subtitle Banner (附身过程支配字幕) -->
+      <div id="cinematic-banner" class="hidden">
+        <div class="cinematic-kicker" id="cinematic-kicker">POSSESSION SEQUENCE</div>
+        <div class="cinematic-line" id="cinematic-text" data-text=""></div>
+      </div>
+
+      <!-- First-Person Hint Pill -->
+      <div id="fp-hint" class="hidden">
+        <span>第一视角 · 摇杆走动 / 滑动看自己身体</span>
+        <button id="btn-fp-look-toggle" class="mini-pill" type="button">抬头/低头</button>
+      </div>
+
+      <!-- Mobile Virtual Joystick (操控 Pibby 身体移动) -->
+      <div id="joystick-wrap" aria-label="移动 Pibby">
+        <div id="joystick-base">
+          <div id="joystick-ring"></div>
+          <div id="joystick-knob"></div>
+        </div>
+        <div class="joystick-caption">移动 Pibby</div>
+      </div>
+
+      <!-- Compact Top HUD -->
+      <header id="top-hud">
+        <div class="status-cluster">
+          <div class="stage-badge" id="stage-badge">
+            <span class="dot"></span>
+            <span id="stage-label">暗室初遇 · 未侵蚀</span>
+          </div>
+          <div class="meter-row">
+            <span class="meter-name">错误化</span>
+            <div class="meter-track">
+              <div class="meter-fill" id="corruption-fill"></div>
+            </div>
+            <span class="meter-val" id="corruption-pct">0%</span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button id="btn-camera-mode" class="hud-pill primary-pill" type="button" title="切换第一/第三视角">
+            <span id="camera-mode-text">第三视角</span>
+          </button>
+          <button id="btn-audio" class="hud-icon" type="button" aria-label="音效开关">🔊</button>
+          <button id="btn-drawer" class="hud-icon" type="button" aria-label="展开面板">⚙</button>
+        </div>
+      </header>
+
+      <!-- Collapsible Quick Settings / Debug Drawer -->
+      <aside id="side-drawer" class="hidden">
+        <div class="drawer-header">
+          <span>暗室支配面板</span>
+          <button id="btn-close-drawer" class="hud-icon small" type="button">✕</button>
+        </div>
+
+        <div class="drawer-item">
+          <div class="drawer-label-row">
+            <span>手动调节侵蚀度</span>
+            <span id="slider-val">0%</span>
+          </div>
+          <input id="corruption-slider" type="range" min="0" max="100" value="0" />
+        </div>
+
+        <div class="drawer-item">
+          <span class="drawer-label">快捷视角预设</span>
+          <div class="preset-grid">
+            <button class="preset-btn" data-preset="full" type="button">全身暗室</button>
+            <button class="preset-btn" data-preset="face" type="button">无瞳大笑</button>
+            <button class="preset-btn" data-preset="legs" type="button">黑丝特写</button>
+            <button class="preset-btn" data-preset="fp_body" type="button">第一视角低头</button>
+          </div>
+        </div>
+
+        <div class="drawer-item">
+          <span class="drawer-label">身体姿态操控（实时微调肢体）</span>
+          <div class="pose-sliders">
+            <label class="mini-slider-row">
+              <span>身体前倾</span>
+              <input id="pose-torso-lean" type="range" min="-60" max="60" value="0" />
+            </label>
+            <label class="mini-slider-row">
+              <span>头部俯仰</span>
+              <input id="pose-head-pitch" type="range" min="-60" max="60" value="0" />
+            </label>
+            <label class="mini-slider-row">
+              <span>歪头角度</span>
+              <input id="pose-head-tilt" type="range" min="-60" max="60" value="0" />
+            </label>
+            <label class="mini-slider-row">
+              <span>双臂抬举</span>
+              <input id="pose-arm-lift" type="range" min="-30" max="100" value="0" />
+            </label>
+            <label class="mini-slider-row">
+              <span>悬浮高度</span>
+              <input id="pose-float-h" type="range" min="0" max="60" value="0" />
+            </label>
+          </div>
+          <button id="btn-reset-body" class="preset-btn full-width" type="button">归位中心 &amp; 重置姿态</button>
+        </div>
+
+        <div class="drawer-item">
+          <span class="drawer-label">流程快捷控制</span>
+          <div class="preset-grid">
+            <button id="btn-instant-possess" class="preset-btn accent" type="button">触发附身动画</button>
+            <button id="btn-instant-matriarch" class="preset-btn accent" type="button">直达错误化母体</button>
+            <button id="btn-reset-clean" class="preset-btn" type="button">重置回未侵蚀</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Bottom Thumb-Zone Control Dock (适配手机单手操作) -->
+      <footer id="bottom-dock">
+        <!-- Pre-Possession Interactive Corruption Controls -->
+        <div id="phase-corrupt-ui" class="dock-panel">
+          <div class="hint-strip" id="touch-hint">长按下方注入黑液，或直接触碰 Pibby 身体侵蚀她</div>
+          <div class="corrupt-btn-row">
+            <button id="btn-inject" class="big-inject-btn" type="button">
+              <span class="btn-glow"></span>
+              <span class="btn-main-text">长按注入黑色错误液</span>
+              <span class="btn-sub-text">HOLD TO CORRUPT · 击溃抵抗</span>
+            </button>
+            <button id="btn-fast-possess" class="side-trigger-btn" type="button">
+              <span>直接</span>
+              <strong>附身</strong>
+            </button>
+          </div>
+        </div>
+
+        <!-- Post-Possession Matriarch Dominance Controls (母体支配指令) -->
+        <div id="phase-matriarch-ui" class="dock-panel hidden">
+          <div class="matriarch-banner">
+            <span class="matriarch-tag">HOST MATRIARCH</span>
+            <span class="matriarch-sub">黑丝女仆 · 无瞳孔 · 狂笑母体已觉醒</span>
+          </div>
+          <div class="command-grid">
+            <button class="cmd-btn active" data-cmd="matriarch_idle" type="button">
+              <span class="cmd-icon">👁</span>
+              <span>母体悬浮</span>
+            </button>
+            <button class="cmd-btn" data-cmd="manic_laugh" type="button">
+              <span class="cmd-icon">😈</span>
+              <span>张开大笑</span>
+            </button>
+            <button class="cmd-btn" data-cmd="dominant_gaze" type="button">
+              <span class="cmd-icon">🖤</span>
+              <span>凝视支配</span>
+            </button>
+            <button class="cmd-btn" data-cmd="maid_curtsy" type="button">
+              <span class="cmd-icon">🎀</span>
+              <span>黑丝女仆</span>
+            </button>
+            <button class="cmd-btn" data-cmd="liquid_surge" type="button">
+              <span class="cmd-icon">🌊</span>
+              <span>黑液爆发</span>
+            </button>
+            <button class="cmd-btn replay" data-cmd="replay_possession" type="button">
+              <span class="cmd-icon">↻</span>
+              <span>重播附身</span>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

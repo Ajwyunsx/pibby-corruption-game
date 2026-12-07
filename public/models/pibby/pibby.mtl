@@ -1,0 +1,92 @@
+# Blender MTL File: 'None'
+# Material Count: 8
+
+newmtl Material.001
+Ns 225.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:\\Users\\Patri\\OneDrive\\Documents\\materials\\models\\pibby\\r_eyeout.png
+
+newmtl Material.002
+Ns 225.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:\\Users\\Patri\\OneDrive\\Documents\\materials\\models\\pibby\\r_eyeout.png
+
+newmtl Material.004
+Ns 225.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:\\Users\\Patri\\OneDrive\\Documents\\materials\\models\\pibby\\blueout.png
+
+newmtl black.001
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Bump C:\\Users\\Patri\\OneDrive\\Documents\\models\\3d_animated_characters\\come_and_learning_with_pibby\\pibby_ragdollout0_tex00.png
+
+newmtl head.001
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Bump C:\\Users\\Patri\\OneDrive\\Documents\\models\\3d_animated_characters\\come_and_learning_with_pibby\\pibby_ragdollout0_tex00.png
+map_Kd C:\\Users\\Patri\\OneDrive\\Documents\\materials\\models\\pibby\\headout.png
+
+newmtl pink.001
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Bump C:\\Users\\Patri\\OneDrive\\Documents\\models\\3d_animated_characters\\come_and_learning_with_pibby\\pibby_ragdollout0_tex00.png
+map_Kd C:\\Users\\Patri\\OneDrive\\Documents\\materials\\models\\pibby\\pinkout.png
+
+newmtl teeths.001
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Bump C:\\Users\\Patri\\OneDrive\\Documents\\models\\3d_animated_characters\\come_and_learning_with_pibby\\pibby_ragdollout0_tex00.png
+
+newmtl yellow.001
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Bump C:\\Users\\Patri\\OneDrive\\Documents\\models\\3d_animated_characters\\come_and_learning_with_pibby\\pibby_ragdollout0_tex00.png
